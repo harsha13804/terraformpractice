@@ -1,0 +1,18 @@
+Terraform is a Iac tool
+
+Installation:
+    https://developer.hashicorp.com/terraform/install
+    AMD64
+    Edit Path in Evironment variables
+
+Files:
+    provider.tf
+    version.tf
+    main.tf
+    variables.tf
+
+Commands:
+    terraform init
+    terraform plan
+    terraform apply
+    terraform destroy    
