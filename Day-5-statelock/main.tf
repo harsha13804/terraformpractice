@@ -1,0 +1,18 @@
+resource "aws_vpc" "hvr_vpc" {
+    cidr_block = "10.0.0.0/16"
+    tags = {
+        Name = "hvr_vpc"
+    }
+}
+
+resource "aws_subnet" "hvr_subnet" {
+    vpc_id = aws_vpc.hvr_vpc.id
+    cidr_block = "10.0.0.0/24"
+    tags = {
+        Name = "hvr_subnet"
+    }
+}
+
+resource "aws_s3_bucket" "hvr_bucket" {
+    bucket = "hvrtfbucketcreation"
+}
