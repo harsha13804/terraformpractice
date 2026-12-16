@@ -27,3 +27,7 @@ resource "aws_subnet" "hvr_subnet2" {
         Name = "hvr_subnet2"
     }
 }
+
+resource "aws_sns_topic" "hvr_sns_topic" {
+    name = "hvr_sns_topic"
+}
