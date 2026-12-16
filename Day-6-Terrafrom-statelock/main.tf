@@ -12,3 +12,10 @@ resource "aws_subnet" "hvr_subnet" {
         Name = "hvr_subnet"
     }
 }
+
+resource "aws_internet_gateway" "hvr_igw" {
+    vpc_id = aws_vpc.hvr_vpc.id
+    tags = {
+        Name = "hvr_igw"
+    }
+}
