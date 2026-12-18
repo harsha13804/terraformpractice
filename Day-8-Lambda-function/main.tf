@@ -99,6 +99,7 @@ resource "aws_iam_role_policy" "policy_for_scheduler" {
     })
 }
 
+#s3 bucket creation
 resource "aws_s3_bucket" "bucket" {
   bucket = "hvrs3tflambdatrigger"
 }
@@ -110,8 +111,7 @@ resource "aws_s3_bucket_notification" "s3_event_bridge" {
 }
 
 #when upload a file to s3 bucket it will trigger the lambda function
-# Allow EventBridge to invoke Lambda
-
+#Allow EventBridge to invoke Lambda
 resource "aws_lambda_permission" "allow_eventbridge" {
   statement_id = "AllowEventBridgeInvoke"
   action = "lambda:InvokeFunction"
