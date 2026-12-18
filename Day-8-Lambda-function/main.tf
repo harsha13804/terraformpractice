@@ -110,7 +110,6 @@ resource "aws_s3_bucket_notification" "s3_event_bridge" {
   eventbridge = true
 }
 
-#when upload a file to s3 bucket it will trigger the lambda function
 #Allow EventBridge to invoke Lambda
 resource "aws_lambda_permission" "allow_eventbridge" {
   statement_id = "AllowEventBridgeInvoke"
