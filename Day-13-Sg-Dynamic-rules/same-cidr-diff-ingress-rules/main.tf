@@ -4,44 +4,44 @@ provider "aws" {
 
 
 ### common cidr different ports 
-# resource "aws_security_group" "example-1" {
-#   name        = "example-sg-1"
-#   description = "Example security group"
-#   vpc_id      = "vpc-0bd9d27c3454f6011" # Replace with your VPC ID
-#   tags = {
-#     Name = "hvrsg-1"
-#   }
+resource "aws_security_group" "example-1" {
+  name        = "example-sg-1"
+  description = "Example security group"
+  vpc_id      = "vpc-0bd9d27c3454f6011" # Replace with your VPC ID
+  tags = {
+    Name = "hvrsg-1"
+  }
 
-#   ingress = [
+  ingress = [
     
-#     for port in [22, 80, 443, 8080, 9000, 3000, 8082, 8081, 3306, 5000, 3369] : {
-#       description      = "inbound rules"
-#       from_port        = port
-#       to_port          = port
-#       protocol         = "tcp"
-#       cidr_blocks      = ["0.0.0.0/0"]
-#       ipv6_cidr_blocks = []
-#       prefix_list_ids  = []
-#       security_groups  = []
-#       self             = false
-#     }
-#   ]
+    for port in [22, 80, 443, 8080, 9000, 3000, 8082, 8081, 3306, 5000, 3369] : {
+      description      = "inbound rules"
+      from_port        = port
+      to_port          = port
+      protocol         = "tcp"
+      cidr_blocks      = ["0.0.0.0/0"]
+      ipv6_cidr_blocks = []
+      prefix_list_ids  = []
+      security_groups  = []
+      self             = false
+    }
+  ]
 
 
-#  egress = [
-#   {
-#     description      = "outbound rules"
-#     from_port        = 0
-#     to_port          = 0
-#     protocol         = "-1"
-#     cidr_blocks      = ["0.0.0.0/0"]
-#     ipv6_cidr_blocks = []
-#     prefix_list_ids  = []
-#     security_groups  = []
-#     self             = false
-#   }
-# ]
-# }
+ egress = [
+  {
+    description      = "outbound rules"
+    from_port        = 0
+    to_port          = 0
+    protocol         = "-1"
+    cidr_blocks      = ["0.0.0.0/0"]
+    ipv6_cidr_blocks = []
+    prefix_list_ids  = []
+    security_groups  = []
+    self             = false
+  }
+]
+}
 
 ## example-2 Keep port as constent and pass multiple CIDR
 
